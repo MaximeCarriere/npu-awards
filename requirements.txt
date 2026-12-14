@@ -1,0 +1,7 @@
+# the simulation (your computer)
+mujoco>=3.2
+numpy>=1.26
+onnxruntime>=1.20
+# only to re-export the ONNX files from Unitree's policy (robot/export_g1.py, robot/pack_g1.py)
+# torch>=2.4
+# onnx

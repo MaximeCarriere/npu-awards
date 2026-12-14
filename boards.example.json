@@ -1,0 +1,9 @@
+{
+  "qnn":   {"host": "user@my-qcs8300",  "command": "cd npu-awards/board && L=/path/to/onnxruntime_qnn; LD_LIBRARY_PATH=$L ADSP_LIBRARY_PATH=$L exec python3 serve.py g1_packed.onnx --placement qnn --qnn-lib $L/libonnxruntime_providers_qnn.so"},
+  "trt":   {"host": "user@my-jetson",   "command": "cd npu-awards/board && exec python3 serve.py g1_step.onnx --placement trt"},
+  "rknn":  {"host": "user@my-rk3588",   "command": "cd npu-awards/board && exec python3 serve.py g1.rknn --placement rknn"},
+  "hailo": {"host": "user@my-pi5",      "command": "cd npu-awards/board && exec python3 serve.py g1.hef --placement hailo"},
+  "dx":    {"host": "user@my-dxm1-host","command": "cd npu-awards/board && exec python3 serve.py g1.dxnn --placement dx"},
+  "torq":  {"host": "user@my-sl2610",   "command": "cd npu-awards/board && exec python3 serve.py g1.vmfb --placement torq"},
+  "cpu":   {"host": "user@any-board",   "command": "cd npu-awards/board && exec python3 serve.py g1_packed.onnx --placement cpu"}
+}

@@ -1,0 +1,13 @@
+boards.json
+third_party/
+__pycache__/
+*.frames.npy
+*.plan
+board/*.onnx
+board/*.hef
+board/*.dxnn
+board/*.rknn
+board/*.vmfb
+work/
+robot/g1_step_lstm.onnx
+MUJOCO_LOG.TXT
