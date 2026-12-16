@@ -9,7 +9,7 @@ Written up on [kernwerk.org](https://kernwerk.org/blog/), one post per event. Ea
 | | Event | What it tests | Post | Code |
 |:-:|---|---|---|---|
 | 1 | **Balance beam** | Precision: how exact the chip's numbers are | [the balance beam](https://kernwerk.org/blog/npu-games-balance-beam/) | [`events/01-balance-beam`](events/01-balance-beam/) |
-| 2 | Dodgeball | Speed: how fast the chip sees a ball coming | coming soon | |
+| 2 | Dodgeball | Sight: how many camera images the chip can read | coming soon | |
 | 3 | Tug-of-war | Capacity: how many robots one chip can drive at once | coming soon | |
 | 4 | Marathon | Energy: how far one battery carries the robot | coming soon | |
 
