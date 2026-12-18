@@ -1,0 +1,101 @@
+/* The NPU Games write-ups: kernwerk.org's blog article (.post-head, .prose), self-contained.
+   Master copy in common/; copied into each event folder. The page's own <style> keeps the frame, tokens and race. */
+.post { padding-bottom: 8px; }
+.post-head { display: grid; gap: 22px; width: calc(100% - 2 * var(--gut)); max-width: 62rem; margin-inline: auto; padding-top: 56px; }
+.post-head h1 { font-family: var(--display); font-size: clamp(2rem, 1.3rem + 1.8vw, 3rem); line-height: 1.1; letter-spacing: -.02em; }
+.post-desc { max-width: 60ch; font-size: 1.1875rem; line-height: 1.45; }
+.post-head .jump { justify-self: start; text-decoration: none; }
+
+.prose { padding: 28px var(--gut) 72px; font-size: 1.125rem; line-height: 1.62; letter-spacing: -.008em; }
+.prose > * { max-width: 62rem; margin-left: auto; margin-right: auto; }
+.prose p, .prose ul, .prose ol { margin-top: 0; margin-bottom: 1.05em; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li { margin: .3em 0; }
+.prose h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.4rem, 1.15rem + .7vw, 1.8rem); line-height: 1.12; letter-spacing: -.02em; margin-top: 2.4em; margin-bottom: .7em; }
+.prose h3 { font-family: var(--display); font-weight: 400; font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.2; margin-top: 1.8em; margin-bottom: .5em; }
+.prose a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: .5px; }
+.prose a:hover { text-decoration-color: var(--green); text-decoration-thickness: 1.5px; }
+.prose blockquote { margin: 1.6em auto; padding: 4px 0 4px 24px; border-left: 2px solid var(--green); }
+.prose blockquote p:last-child { margin: 0; }
+.prose code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .84em; padding: .12em .36em; border-radius: 3px; background: var(--ink-10); overflow-wrap: anywhere; }
+.prose pre { padding: 16px 20px; border-radius: 4px; overflow-x: auto; font-size: .85rem; line-height: 1.55; background: var(--ink); color: var(--paper); }
+.prose pre code { padding: 0; background: none; font-size: inherit; color: inherit; }
+.prose .scroll { overflow-x: auto; margin-top: 1.6em; margin-bottom: 2em; }
+.prose table { border-collapse: collapse; width: 100%; font-size: .95rem; line-height: 1.4; border-top: var(--hair); }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: var(--hair); }
+.prose thead th { font-weight: 400; font-size: .75rem; text-transform: uppercase; letter-spacing: -.01em; }
+.prose td.n, .prose th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prose td .sw { display: inline-block; width: 9px; height: 9px; border-radius: 1.5px; background: var(--c); margin-right: 8px; }
+.prose figure { margin: 2.2em auto; }
+.prose figcaption { margin-top: 10px; max-width: 44rem; font-size: .9375rem; line-height: 1.45; color: var(--ink-40); }
+.prose .steps { counter-reset: s; list-style: none; padding-left: 0; }
+.prose .steps > li { counter-increment: s; position: relative; padding-left: 2.2em; }
+.prose .steps > li::before { content: counter(s); position: absolute; left: 0; top: .1em; width: 1.5em; height: 1.5em; display: grid; place-items: center; border: var(--hair); border-radius: 50%; font-size: .8rem; }
+
+/* the result at a glance: one row per chip, a bar to scale */
+.glance { display: grid; gap: 6px; padding: 18px 0 4px; border-top: var(--hair); }
+.glance .gr { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 6.5em; align-items: center; gap: 12px; font-size: .95rem; }
+.glance .gr .who { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.glance .gr .who::before { content: ""; width: 9px; height: 9px; border-radius: 1.5px; background: var(--c); flex: none; }
+.glance .bar { height: 14px; background: var(--ink-06); position: relative; }
+.glance .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); }
+.glance .bar u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); opacity: .45; }
+.glance .v { text-align: right; font-family: var(--display); font-size: 1.15rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.glance .v small { font-family: var(--sans); font-size: .75rem; color: var(--ink-40); margin-left: 4px; }
+.glance .note { font-size: .82rem; color: var(--ink-40); margin-top: 6px; }
+
+.racehead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; padding: 18px var(--gut) 0; }
+.racehead h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.4rem, 1.15rem + .7vw, 1.8rem); letter-spacing: -.02em; }
+@media (max-width: 600px) {
+  .post-head { padding-top: 36px; }
+  .prose { font-size: 1.0625rem; }
+  .prose table { font-size: .82rem; }
+  .prose th, .prose td { padding: 8px 8px 8px 0; }
+  .glance .gr { grid-template-columns: 7.8em minmax(0, 1fr) auto; gap: 8px; font-size: .9rem; }
+  .glance .gr .who { overflow: hidden; text-overflow: ellipsis; }
+}
+
+body { overflow-x: clip; }
+/* the chip cards under each race: two columns on a phone */
+@media (max-width: 600px) {
+  .box.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards > .card { border-left: var(--hair); border-top: var(--hair); overflow: hidden; }
+  .cards > .card:nth-child(odd) { border-left: 0; }
+  .cards > .card:nth-child(-n + 2) { border-top: 0; }
+  .racehead { padding-top: 14px; }
+}
+.nav .logo { flex: none; }
+@media (max-width: 480px) { .nav .event { display: none; } }
+
+/* the robot: its GIF beside its specs */
+.prose .robotfig { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 16px 32px; align-items: start; margin: 1.8em auto 2em; }
+.prose .robotfig figure { margin: 0; }
+.prose .robotfig img { display: block; width: 100%; height: auto; border: var(--hair); border-radius: 5px; padding: 5px; background: rgb(0 0 0 / 2%); }
+.prose dl.specs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0; margin: 0; font-size: 1rem; border-top: var(--hair); }
+.prose dl.specs dt, .prose dl.specs dd { margin: 0; padding: 8px 14px 8px 0; border-bottom: var(--hair); }
+.prose dl.specs dt { color: var(--ink-40); white-space: nowrap; }
+/* a model drawn as stations, left to right (top to bottom on a phone) */
+.prose .pipe { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 26px; margin: 1.6em auto 1em; }
+.prose .pipe .st { position: relative; flex: 1 1 8.5em; padding: 10px 12px; border: var(--hair); background: var(--ink-06); font-size: .9rem; line-height: 1.35; }
+.prose .pipe .st.hl { background: linear-gradient(90deg, #8fdcc455, #9dd3e055); }
+.prose .pipe .st b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.05rem; letter-spacing: -.01em; margin-bottom: 2px; }
+.prose .pipe .st small { display: block; color: var(--ink-40); font-size: .8rem; }
+.prose .pipe .st + .st::before { content: "→"; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); font-size: 1rem; color: var(--ink-40); }
+@media (max-width: 760px) {
+  .prose .robotfig { grid-template-columns: minmax(0, 1fr); }
+  .prose .pipe { flex-direction: column; gap: 18px; }
+  .prose .pipe .st + .st::before { content: "↓"; left: 50%; top: -18px; transform: translateX(-50%); }
+}
+
+/* charts drawn from the data (bench/figs.py): a wide and a phone drawing of each */
+.prose figure.chart { margin: 2.2em auto 2.4em; padding: 18px 18px 14px; border: var(--hair); border-radius: 5px; background: rgb(0 0 0 / 2%); }
+.prose figure.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.prose figure.chart svg text { font-family: var(--sans); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.prose figure.chart .cs { display: none; max-width: 480px; margin: 0 auto; }
+.prose figure.chart figcaption { margin-top: 14px; }
+@media (max-width: 760px) {
+  .prose figure.chart { padding: 12px 8px 10px; }
+  .prose figure.chart .cw { display: none; }
+  .prose figure.chart .cs { display: block; }
+}
+.prose figure.chart svg text:not([fill]) { fill: var(--ink); }

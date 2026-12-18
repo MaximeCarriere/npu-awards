@@ -9,22 +9,24 @@ Written up on [kernwerk.org](https://kernwerk.org/blog/), one post per event. Ea
 | | Event | What it tests | Post | Code |
 |:-:|---|---|---|---|
 | 1 | **Balance beam** | Precision: how exact the chip's numbers are | [the balance beam](https://kernwerk.org/blog/npu-games-balance-beam/) | [`events/01-balance-beam`](events/01-balance-beam/) |
-| 2 | Dodgeball | Sight: how many camera images the chip can read | coming soon | |
+| 2 | **Dodgeball** | Sight: how many camera images the chip can read | [the dodgeball sprint](https://kernwerk.org/blog/npu-games-dodgeball/) | [`events/02-dodgeball`](events/02-dodgeball/) |
 | 3 | Tug-of-war | Capacity: how many robots one chip can drive at once | coming soon | |
 | 4 | Marathon | Energy: how far one battery carries the robot | coming soon | |
 
 ## Medal table
 
-After event 1 of 4:
+After event 2 of 4:
 
-| Chip | 🥇 | 🥈 | 🥉 | Balance beam |
-|---|:-:|:-:|:-:|---|
-| **NVIDIA** Jetson Orin Nano (GPU, TensorRT FP16) | 1 | | | 🥇 17.9 m |
-| **Qualcomm** QCS8300 (Hexagon NPU, QNN FP16) | | 1 | | 🥈 17.7 m |
-| **Rockchip** RK3588 (NPU, RKNN FP16) | | | 1 | 🥉 17.4 m |
-| **Hailo**-8L on a Raspberry Pi 5 (DFC INT8) | | | | 14.1 m |
-| **DeepX** DX-M1 (DX-COM INT8) | | | | 12.0 m |
-| **Synaptics** SL2610 (Torq NPU INT8) | | | | 5.7 m |
+| Chip | 🥇 | 🥈 | 🥉 | Balance beam | Dodgeball |
+|---|:-:|:-:|:-:|---|---|
+| **NVIDIA** Jetson Orin Nano | 1 | 1 | | 🥇 17.9 m | 🥈 8.60 |
+| **Rockchip** RK3588 | 1 | | 1 | 🥉 17.4 m | 🥇 8.90 |
+| **Qualcomm** QCS8300 | | 1 | 1 | 🥈 17.7 m | 🥉 8.45 |
+| **DeepX** DX-M1 | | | | 12.0 m | 8.40 |
+| **Hailo**-8L on a Raspberry Pi 5 | | | | 14.1 m | 5.85 |
+| **Synaptics** SL2610 | | | | 5.7 m | 5.70 |
+
+Balance beam: distance walked, mean of 3 walks. Dodgeball: balls avoided out of 10, mean of 20 races. Each event's README gives the builds and the spread.
 
 Every chip runs its maker's toolchain at its standard settings. These are results for the builds we tested, not a verdict on what each chip can do: a better build can move a chip up, and each event's README says what we did and did not try.
 
@@ -54,6 +56,7 @@ cd events/01-balance-beam
 python summary.py                          # the published results, from results/walks
 python beam.py fp32 /tmp/fp32.json         # the reference walk on your CPU: 17.86 m
 python -m http.server -d replay            # the 3D replay at http://localhost:8000
+cd ../02-dodgeball && python summary.py     # event 2: the published results, and its replay the same way
 ```
 
 ## With your own boards
